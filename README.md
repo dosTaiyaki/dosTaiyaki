@@ -31,7 +31,7 @@
 
 ## 📈 コントリビューショングラフ
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=dosTaiyaki&bg_color=0c2b44&color=b9cbdc&line=b23134&point=f4f8fb&area=true&area_color=b23134&title_color=f4f8fb&hide_border=true" alt="コントリビューショングラフ" />
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=dosTaiyaki&bg_color=0c2b44&color=b9cbdc&line=b23134&point=f4f8fb&area=true&area_color=b23134&title_color=f4f8fb&hide_border=true" alt="コントリビューショングラフ" />
 </p>
 
 <sub>※SNSリンクは2026年11月24日時点の情報です。<br>[linklist](https://dostaiyaki.github.io/linklist/) から自動取得しています。</sub>
