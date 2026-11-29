@@ -29,6 +29,10 @@
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dosTaiyaki&layout=compact&locale=ja&bg_color=0c2b44&title_color=f4f8fb&text_color=b9cbdc&border_color=1d5a86" alt="Top Languages" />
 </p>
 
+<p align="center">
+  <img height="170" src="https://streak-stats.demolab.com?user=dosTaiyaki&background=0c2b44&border=1d5a86&ring=b23134&fire=b23134&currStreakLabel=b9cbdc&sideLabels=b9cbdc&currStreakNum=f4f8fb&sideNums=f4f8fb&dates=b9cbdc" alt="GitHub Streak" />
+</p>
+
 ## 📈 コントリビューショングラフ
 <p align="center">
   <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=dosTaiyaki&bg_color=0c2b44&color=b9cbdc&line=b23134&point=f4f8fb&area=true&area_color=b23134&title_color=f4f8fb&hide_border=true" alt="コントリビューショングラフ" />
@@ -38,21 +42,16 @@
 
 ## 利用条件・権利表記
 
-このリポジトリは、コードや独自制作素材の再利用を許諾するライセンスを付与していません。再利用を希望する場合は、事前に権利者へお問い合わせください。
+このリポジトリのコードおよび独自制作素材は、[MITライセンス](LICENSE) のもとで公開しています。
 
-掲載しているSNS名・ロゴ等は各サービスの権利者に帰属し、リンク先の識別目的で掲載しています。各素材には、それぞれのライセンス・利用条件が適用されます。
+掲載しているSNS名・ロゴ等は各サービスの権利者に帰属する商標であり、MITライセンスの対象外です。リンク先の識別目的でのみ掲載しており、各ロゴの利用条件は各社のブランドガイドラインに従います。
 
-<!--
-**dosTaiyaki/dosTaiyaki** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+- X（ブランドツールキット）: https://about.x.com/ja/who-we-are/brand-toolkit
+- YouTube（ブランド リソース）: https://www.youtube.com/about/brand-resources/
+- Instagram（Meta Brand Resources）: https://about.meta.com/ja/brand/resources/instagram/instagram-brand/
+- Threads（Meta Brand Resources）: https://about.meta.com/ja/brand/resources/instagram/threads/
+- Misskey（アセット集）: https://misskey-hub.net/appendix/assets.html
+- note（ブランドガイドライン）: https://www.help-note.com/hc/ja/articles/360000235582-%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%82%AC%E3%82%A4%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3-%E3%83%AD%E3%82%B4%E3%83%87%E3%83%BC%E3%82%BF-%E3%82%AB%E3%83%A9%E3%83%BC
+- Discord（Branding）: https://discord.com/branding
+- GitHub（Logos）: https://github.com/logos
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
