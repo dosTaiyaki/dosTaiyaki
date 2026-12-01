@@ -23,6 +23,13 @@
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:taiyaki_dos@yahoo.co.jp)
 <!-- LINKS:END -->
 
+## 📝 最新のnote記事
+<!-- NOTE:START -->
+- [インターネットコミュニティにおける世代別特徴](https://note.com/taiyakidos/n/nc5561248d8f6)（2026年11月15日）
+- [自動化タグ（botタグ）](https://note.com/taiyakidos/n/nc3f352bcb2c2)（2023年9月7日）
+- [ポテ界隈](https://note.com/taiyakidos/n/n643e59a9e767)（2023年7月24日）
+<!-- NOTE:END -->
+
 ## 📊 GitHub統計
 <p align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=dosTaiyaki&show_icons=true&locale=ja&bg_color=0c2b44&title_color=f4f8fb&icon_color=b23134&text_color=b9cbdc&border_color=1d5a86" alt="GitHubの統計" />
