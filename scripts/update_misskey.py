@@ -24,6 +24,15 @@ from datetime import timedelta, timezone
 from pathlib import Path
 
 FEED_URL = "https://misskey.io/@Taiyakidos.rss"
+
+# misskey.io rejects the default Python-urllib user agent with HTTP 403,
+# so every feed request sends a regular browser user agent instead.
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+)
+
 START = "<!-- MISSKEY:START -->"
 END = "<!-- MISSKEY:END -->"
 MAX_POSTS = 1
@@ -90,7 +99,10 @@ def main():
     if args.feed:
         feed_xml = Path(args.feed).read_bytes()
     else:
-        with urllib.request.urlopen(FEED_URL, timeout=30) as r:
+        request = urllib.request.Request(
+            FEED_URL, headers={"User-Agent": USER_AGENT}
+        )
+        with urllib.request.urlopen(request, timeout=30) as r:
             feed_xml = r.read()
 
     notes = fetch_notes(feed_xml)
