@@ -1,7 +1,8 @@
 name: Update profile links
 
 # Regenerates the SNS links section of README.md from link-card anchors
-# in dosTaiyaki/linklist (index.html), and commits if anything changed.
+# in dosTaiyaki/linklist (index.html), refreshes the note / YouTube /
+# Misskey sections from their RSS feeds, and commits if anything changed.
 
 on:
   workflow_dispatch:
@@ -25,6 +26,15 @@ jobs:
       - name: Regenerate links section
         run: python3 scripts/update_readme.py
 
+      - name: Update note articles section
+        run: python3 scripts/update_note.py
+
+      - name: Update YouTube videos section
+        run: python3 scripts/update_youtube.py
+
+      - name: Update Misskey notes section
+        run: python3 scripts/update_misskey.py
+
       - name: Commit if changed
         run: |
           if git diff --quiet -- README.md; then
@@ -34,5 +44,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "chore: sync SNS links from linklist"
+          git commit -m "chore: sync README sections (links / feeds)"
           git push
