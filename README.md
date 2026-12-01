@@ -28,22 +28,16 @@
 ### 📝 note
 <!-- NOTE:START -->
 - [インターネットコミュニティにおける世代別特徴](https://note.com/taiyakidos/n/nc5561248d8f6)（2026年11月15日）
-- [自動化タグ（botタグ）](https://note.com/taiyakidos/n/nc3f352bcb2c2)（2023年9月7日）
-- [ポテ界隈](https://note.com/taiyakidos/n/n643e59a9e767)（2023年7月24日）
 <!-- NOTE:END -->
 
 ### 🎬 YouTube
 <!-- YOUTUBE:START -->
 - [体調不良時にTRAIN CREWをするとどうなるのか！？](https://www.youtube.com/watch?v=aXuHe73O2uE)（2024年6月18日）
-- [和風なBGM](https://www.youtube.com/watch?v=LGuwjIkP9mc)（2024年4月1日）
-- [ド素人のTRAIN CREW](https://www.youtube.com/watch?v=SxgLFEL3ajw)（2024年3月26日）
 <!-- YOUTUBE:END -->
 
 ### 💬 Misskey
 <!-- MISSKEY:START -->
 - [誰もいないね](https://misskey.io/notes/acoo6pdufbqg029m)（2025年9月15日）
-- [https://www.threads.com/@taiyakidos/post/DLILZzLzqfE?xmt=AQF…](https://misskey.io/notes/a98jricq9wxe0657)（2025年6月21日）
-- [@taiyakidos@threads.net](https://misskey.io/notes/a98iqsgiq2mz07mb)（2025年6月21日）
 <!-- MISSKEY:END -->
 
 ## 📊 GitHub統計・グラフ
