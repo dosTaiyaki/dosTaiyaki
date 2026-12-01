@@ -22,7 +22,7 @@ from pathlib import Path
 FEED_URL = "https://note.com/taiyakidos/rss"
 START = "<!-- NOTE:START -->"
 END = "<!-- NOTE:END -->"
-MAX_POSTS = 3
+MAX_POSTS = 1
 
 
 def fetch_articles(feed_xml):
