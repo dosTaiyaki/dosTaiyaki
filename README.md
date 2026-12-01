@@ -23,28 +23,30 @@
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:taiyaki_dos@yahoo.co.jp)
 <!-- LINKS:END -->
 
-## 📝 最新のnote記事
+## 📮 最新の投稿
+
+### 📝 note
 <!-- NOTE:START -->
 - [インターネットコミュニティにおける世代別特徴](https://note.com/taiyakidos/n/nc5561248d8f6)（2026年11月15日）
 - [自動化タグ（botタグ）](https://note.com/taiyakidos/n/nc3f352bcb2c2)（2023年9月7日）
 - [ポテ界隈](https://note.com/taiyakidos/n/n643e59a9e767)（2023年7月24日）
 <!-- NOTE:END -->
 
-## 🎬 最新のYouTube動画
+### 🎬 YouTube
 <!-- YOUTUBE:START -->
 - [体調不良時にTRAIN CREWをするとどうなるのか！？](https://www.youtube.com/watch?v=aXuHe73O2uE)（2024年6月18日）
 - [和風なBGM](https://www.youtube.com/watch?v=LGuwjIkP9mc)（2024年4月1日）
 - [ド素人のTRAIN CREW](https://www.youtube.com/watch?v=SxgLFEL3ajw)（2024年3月26日）
 <!-- YOUTUBE:END -->
 
-## 💬 最近のMisskey
+### 💬 Misskey
 <!-- MISSKEY:START -->
 - [誰もいないね](https://misskey.io/notes/acoo6pdufbqg029m)（2025年9月15日）
 - [https://www.threads.com/@taiyakidos/post/DLILZzLzqfE?xmt=AQF…](https://misskey.io/notes/a98jricq9wxe0657)（2025年6月21日）
 - [@taiyakidos@threads.net](https://misskey.io/notes/a98iqsgiq2mz07mb)（2025年6月21日）
 <!-- MISSKEY:END -->
 
-## 📊 GitHub統計
+## 📊 GitHub統計・グラフ
 <p align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=dosTaiyaki&show_icons=true&locale=ja&bg_color=0c2b44&title_color=f4f8fb&icon_color=b23134&text_color=b9cbdc&border_color=1d5a86" alt="GitHubの統計" />
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dosTaiyaki&layout=compact&locale=ja&bg_color=0c2b44&title_color=f4f8fb&text_color=b9cbdc&border_color=1d5a86" alt="Top Languages" />
@@ -54,7 +56,6 @@
   <img height="170" src="https://streak-stats.demolab.com?user=dosTaiyaki&background=0c2b44&border=1d5a86&ring=b23134&fire=b23134&currStreakLabel=b9cbdc&sideLabels=b9cbdc&currStreakNum=f4f8fb&sideNums=f4f8fb&dates=b9cbdc" alt="GitHub Streak" />
 </p>
 
-## 📈 コントリビューショングラフ
 <p align="center">
   <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=dosTaiyaki&bg_color=0c2b44&color=b9cbdc&line=b23134&point=f4f8fb&area=true&area_color=b23134&title_color=f4f8fb&hide_border=true" alt="コントリビューショングラフ" />
 </p>
