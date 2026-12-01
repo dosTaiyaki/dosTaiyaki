@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Regenerate the recent-Misskey-notes section of this profile README.
+
+Source of truth: the RSS feed of Taiyakidos' Misskey.io account
+(https://misskey.io/@Taiyakidos.rss). Misskey RSS items carry a fixed
+title, so each line uses an excerpt of the note body as the link text.
+The generated block replaces everything between the MISSKEY:START and
+MISSKEY:END markers in README.md.
+
+Usage:
+    python3 scripts/update_misskey.py [--readme PATH] [--feed PATH]
+
+Without --feed, the RSS feed is downloaded from misskey.io.
+"""
+
+import argparse
+import email.utils
+import html
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import timedelta, timezone
+from pathlib import Path
+
+FEED_URL = "https://misskey.io/@Taiyakidos.rss"
+START = "<!-- MISSKEY:START -->"
+END = "<!-- MISSKEY:END -->"
+MAX_POSTS = 3
+EXCERPT_LIMIT = 60
+JST = timezone(timedelta(hours=9))
+CONTENT = {"c": "http://purl.org/rss/1.0/modules/content/"}
+
+
+def excerpt(raw_html, limit=EXCERPT_LIMIT):
+    """Plain-text excerpt of a note body, truncated to `limit` chars."""
+    text = re.sub(r"<[^>]+>", " ", raw_html or "")
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > limit:
+        text = text[:limit] + "…"
+    return text
+
+
+def fetch_notes(feed_xml):
+    """Return up to MAX_POSTS (excerpt, url, date) tuples from RSS XML."""
+    root = ET.fromstring(feed_xml)
+    notes = []
+    for item in root.iter("item"):
+        url = (item.findtext("link") or "").strip()
+        pub = (item.findtext("pubDate") or "").strip()
+        body = item.findtext("c:encoded", "", CONTENT) or \
+            (item.findtext("description") or "")
+        text = excerpt(body)
+        if not url or not pub or not text:
+            continue
+        date = email.utils.parsedate_to_datetime(pub).astimezone(JST)
+        notes.append((text, url, date))
+        if len(notes) >= MAX_POSTS:
+            break
+    if not notes:
+        raise ValueError("No notes found in Misskey RSS feed")
+    return notes
+
+
+def build_block(notes):
+    lines = []
+    for text, url, date in notes:
+        safe_text = text.replace("[", "［").replace("]", "］")
+        lines.append(
+            f"- [{safe_text}]({url})"
+            f"（{date.year}年{date.month}月{date.day}日）"
+        )
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--readme", default=None,
+                    help="README.md path (default: repo root README)")
+    ap.add_argument("--feed", default=None,
+                    help="local RSS file path (default: download)")
+    args = ap.parse_args()
+
+    if args.readme:
+        readme_path = Path(args.readme)
+    else:
+        readme_path = Path(__file__).resolve().parent.parent / "README.md"
+
+    if args.feed:
+        feed_xml = Path(args.feed).read_bytes()
+    else:
+        with urllib.request.urlopen(FEED_URL, timeout=30) as r:
+            feed_xml = r.read()
+
+    notes = fetch_notes(feed_xml)
+    block = build_block(notes)
+
+    text = readme_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        re.escape(START) + r"\n(.*?)\n" + re.escape(END), re.DOTALL
+    )
+    m = pattern.search(text)
+    if not m:
+        print("ERROR: MISSKEY markers not found in README", file=sys.stderr)
+        return 1
+    if m.group(1) == block:
+        print(f"README already up to date ({len(notes)} Misskey notes)")
+        return 0
+    text = pattern.sub(f"{START}\n{block}\n{END}", text, count=1)
+    readme_path.write_text(text, encoding="utf-8")
+    print(f"README updated with {len(notes)} Misskey notes")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
