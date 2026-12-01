@@ -26,7 +26,7 @@ from pathlib import Path
 FEED_URL = "https://misskey.io/@Taiyakidos.rss"
 START = "<!-- MISSKEY:START -->"
 END = "<!-- MISSKEY:END -->"
-MAX_POSTS = 3
+MAX_POSTS = 1
 EXCERPT_LIMIT = 60
 JST = timezone(timedelta(hours=9))
 CONTENT = {"c": "http://purl.org/rss/1.0/modules/content/"}
