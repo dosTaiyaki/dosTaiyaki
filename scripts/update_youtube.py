@@ -25,7 +25,7 @@ FEED_URL = (
 )
 START = "<!-- YOUTUBE:START -->"
 END = "<!-- YOUTUBE:END -->"
-MAX_POSTS = 3
+MAX_POSTS = 1
 JST = timezone(timedelta(hours=9))
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 
