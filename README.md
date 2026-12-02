@@ -42,8 +42,8 @@
 
 ## 📊 GitHub統計・グラフ
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=dosTaiyaki&show_icons=true&locale=ja&bg_color=0c2b44&title_color=f4f8fb&icon_color=b23134&text_color=b9cbdc&border_color=1d5a86" alt="GitHubの統計" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dosTaiyaki&layout=compact&locale=ja&bg_color=0c2b44&title_color=f4f8fb&text_color=b9cbdc&border_color=1d5a86" alt="Top Languages" />
+  <img height="170" src="https://github-readme-stats-plus.vercel.app/api?username=dosTaiyaki&show_icons=true&locale=ja&bg_color=0c2b44&title_color=f4f8fb&icon_color=b23134&text_color=b9cbdc&border_color=1d5a86" alt="GitHubの統計" />
+  <img height="170" src="https://github-readme-stats-plus.vercel.app/api/top-langs/?username=dosTaiyaki&layout=compact&locale=ja&bg_color=0c2b44&title_color=f4f8fb&text_color=b9cbdc&border_color=1d5a86" alt="Top Languages" />
 </p>
 
 <p align="center">
