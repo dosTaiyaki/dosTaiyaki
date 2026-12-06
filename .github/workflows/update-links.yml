@@ -1,8 +1,13 @@
 name: Update profile links
 
 # Regenerates the SNS links section of README.md from link-card anchors
-# in dosTaiyaki/linklist (index.html), refreshes the note / YouTube /
-# Misskey sections from their RSS feeds, and commits if anything changed.
+# in dosTaiyaki/linklist (index.html), refreshes the note / YouTube
+# sections from their RSS feeds, and commits if anything changed.
+# (The Misskey section was removed from the README on 2026-12-06.)
+#
+# Each step runs with continue-on-error so one service being down does
+# not block the others. Successful updates are committed anyway; if
+# any step failed, the run is marked failed at the end.
 
 on:
   workflow_dispatch:
@@ -12,6 +17,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-links
+  cancel-in-progress: false
 
 jobs:
   update-links:
@@ -24,18 +33,22 @@ jobs:
           python-version: "3.x"
 
       - name: Regenerate links section
+        id: links
+        continue-on-error: true
         run: python3 scripts/update_readme.py
 
       - name: Update note articles section
+        id: note
+        continue-on-error: true
         run: python3 scripts/update_note.py
 
       - name: Update YouTube videos section
+        id: youtube
+        continue-on-error: true
         run: python3 scripts/update_youtube.py
 
-      - name: Update Misskey notes section
-        run: python3 scripts/update_misskey.py
-
       - name: Commit if changed
+        if: always()
         run: |
           if git diff --quiet -- README.md; then
             echo "No changes"
@@ -46,3 +59,9 @@ jobs:
           git add README.md
           git commit -m "chore: sync README sections (links / feeds)"
           git push
+
+      - name: Fail if any step failed
+        if: always() && (steps.links.outcome == 'failure' || steps.note.outcome == 'failure' || steps.youtube.outcome == 'failure')
+        run: |
+          echo "Update failures: links=${{ steps.links.outcome }}, note=${{ steps.note.outcome }}, youtube=${{ steps.youtube.outcome }}"
+          exit 1
