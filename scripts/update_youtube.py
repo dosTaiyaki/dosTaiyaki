@@ -18,14 +18,16 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 FEED_URL = (
     "https://www.youtube.com/feeds/videos.xml"
     "?channel_id=UCHZR2MPBNdBUooh0jpvCIdw"
 )
 
-# misskey.io rejects the default Python-urllib user agent with HTTP 403,
-# so every feed request sends a regular browser user agent instead.
+# Some feed servers reject the default Python-urllib user agent
+# with HTTP 403, so every feed request sends a regular browser
+# user agent instead.
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -37,6 +39,12 @@ END = "<!-- YOUTUBE:END -->"
 MAX_POSTS = 1
 JST = timezone(timedelta(hours=9))
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
+ALLOWED_HOSTS = {"www.youtube.com", "youtube.com"}
+
+
+def valid_url(url):
+    parsed = urlparse(url)
+    return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
 
 
 def fetch_videos(feed_xml):
@@ -44,15 +52,16 @@ def fetch_videos(feed_xml):
     root = ET.fromstring(feed_xml)
     videos = []
     for entry in root.findall("a:entry", ATOM):
-        title = (entry.findtext("a:title", "", ATOM) or "").strip()
+        title = re.sub(r"\s+", " ", (entry.findtext("a:title", "", ATOM) or "")).strip()
         link_el = entry.find("a:link[@rel='alternate']", ATOM)
         url = link_el.get("href") if link_el is not None else ""
         published = (entry.findtext("a:published", "", ATOM) or "").strip()
-        if not title or not url or not published:
+        if not title or not url or not published or not valid_url(url):
             continue
-        date = datetime.fromisoformat(
-            published.replace("Z", "+00:00")
-        ).astimezone(JST)
+        date = datetime.fromisoformat(published.replace("Z", "+00:00"))
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=timezone.utc)
+        date = date.astimezone(JST)
         videos.append((title, url, date))
         if len(videos) >= MAX_POSTS:
             break
@@ -108,7 +117,7 @@ def main():
     if m.group(1) == block:
         print(f"README already up to date ({len(videos)} YouTube videos)")
         return 0
-    text = pattern.sub(f"{START}\n{block}\n{END}", text, count=1)
+    text = pattern.sub(lambda _m: f"{START}\n{block}\n{END}", text, count=1)
     readme_path.write_text(text, encoding="utf-8")
     print(f"README updated with {len(videos)} YouTube videos")
     return 0

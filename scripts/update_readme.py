@@ -155,7 +155,7 @@ def main():
     if existing_links == block and note_re.search(outside_block):
         print(f"README already up to date ({len(links)} links)")
         return 0
-    text = pattern.sub(f"{START}\n{block}\n{END}", text, count=1)
+    text = pattern.sub(lambda _m: f"{START}\n{block}\n{END}", text, count=1)
     jst = timezone(timedelta(hours=9))
     now = datetime.now(jst)
     stamp = (
@@ -163,7 +163,7 @@ def main():
         "[linklist](https://dostaiyaki.github.io/linklist/) から自動取得しています。</sub>"
     )
     if note_re.search(text):
-        text = note_re.sub(stamp, text, count=1)
+        text = note_re.sub(lambda _m: stamp, text, count=1)
     else:
         idx = text.rfind("\n<!--\n")
         if idx >= 0:

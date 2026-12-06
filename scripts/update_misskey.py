@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Regenerate the recent-Misskey-notes section of this profile README.
 
+NOTE: the Misskey section was removed from the README on 2026-12-06.
+While the MISSKEY markers are absent this script is a no-op that
+exits 0 before touching the feed, so the nightly workflow stays
+green; it revives automatically if the markers are ever restored.
+
 Source of truth: the RSS feed of Taiyakidos' Misskey.io account
 (https://misskey.io/@Taiyakidos.rss). Misskey RSS items carry a fixed
 title, so each line uses an excerpt of the note body as the link text.
@@ -22,6 +27,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 FEED_URL = "https://misskey.io/@Taiyakidos.rss"
 
@@ -39,6 +45,12 @@ MAX_POSTS = 1
 EXCERPT_LIMIT = 60
 JST = timezone(timedelta(hours=9))
 CONTENT = {"c": "http://purl.org/rss/1.0/modules/content/"}
+ALLOWED_HOSTS = {"misskey.io"}
+
+
+def valid_url(url):
+    parsed = urlparse(url)
+    return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
 
 
 def excerpt(raw_html, limit=EXCERPT_LIMIT):
@@ -61,9 +73,12 @@ def fetch_notes(feed_xml):
         body = item.findtext("c:encoded", "", CONTENT) or \
             (item.findtext("description") or "")
         text = excerpt(body)
-        if not url or not pub or not text:
+        if not url or not pub or not text or not valid_url(url):
             continue
-        date = email.utils.parsedate_to_datetime(pub).astimezone(JST)
+        date = email.utils.parsedate_to_datetime(pub)
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=timezone.utc)
+        date = date.astimezone(JST)
         notes.append((text, url, date))
         if len(notes) >= MAX_POSTS:
             break
@@ -96,6 +111,17 @@ def main():
     else:
         readme_path = Path(__file__).resolve().parent.parent / "README.md"
 
+    text = readme_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        re.escape(START) + r"\n(.*?)\n" + re.escape(END), re.DOTALL
+    )
+    m = pattern.search(text)
+    if not m:
+        # The Misskey section was removed from the README on purpose
+        # (2026-12-06); skip quietly so the nightly workflow stays green.
+        print("MISSKEY markers not found in README; skipping")
+        return 0
+
     if args.feed:
         feed_xml = Path(args.feed).read_bytes()
     else:
@@ -108,20 +134,10 @@ def main():
     notes = fetch_notes(feed_xml)
     block = build_block(notes)
 
-    text = readme_path.read_text(encoding="utf-8")
-    pattern = re.compile(
-        re.escape(START) + r"\n(.*?)\n" + re.escape(END), re.DOTALL
-    )
-    m = pattern.search(text)
-    if not m:
-        # The Misskey section was removed from the README on purpose
-        # (2026-12-06); skip quietly so the nightly workflow stays green.
-        print("MISSKEY markers not found in README; skipping")
-        return 0
     if m.group(1) == block:
         print(f"README already up to date ({len(notes)} Misskey notes)")
         return 0
-    text = pattern.sub(f"{START}\n{block}\n{END}", text, count=1)
+    text = pattern.sub(lambda _m: f"{START}\n{block}\n{END}", text, count=1)
     readme_path.write_text(text, encoding="utf-8")
     print(f"README updated with {len(notes)} Misskey notes")
     return 0

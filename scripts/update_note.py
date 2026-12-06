@@ -17,12 +17,15 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 FEED_URL = "https://note.com/taiyakidos/rss"
 
-# misskey.io rejects the default Python-urllib user agent with HTTP 403,
-# so every feed request sends a regular browser user agent instead.
+# Some feed servers reject the default Python-urllib user agent
+# with HTTP 403, so every feed request sends a regular browser
+# user agent instead.
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -32,6 +35,13 @@ USER_AGENT = (
 START = "<!-- NOTE:START -->"
 END = "<!-- NOTE:END -->"
 MAX_POSTS = 1
+JST = timezone(timedelta(hours=9))
+ALLOWED_HOSTS = {"note.com"}
+
+
+def valid_url(url):
+    parsed = urlparse(url)
+    return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
 
 
 def fetch_articles(feed_xml):
@@ -39,12 +49,15 @@ def fetch_articles(feed_xml):
     root = ET.fromstring(feed_xml)
     articles = []
     for item in root.iter("item"):
-        title = (item.findtext("title") or "").strip()
+        title = re.sub(r"\s+", " ", (item.findtext("title") or "")).strip()
         url = (item.findtext("link") or "").strip()
         pub = (item.findtext("pubDate") or "").strip()
-        if not title or not url or not pub:
+        if not title or not url or not pub or not valid_url(url):
             continue
         date = email.utils.parsedate_to_datetime(pub)
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=timezone.utc)
+        date = date.astimezone(JST)
         articles.append((title, url, date))
         if len(articles) >= MAX_POSTS:
             break
@@ -100,7 +113,7 @@ def main():
     if m.group(1) == block:
         print(f"README already up to date ({len(articles)} note articles)")
         return 0
-    text = pattern.sub(f"{START}\n{block}\n{END}", text, count=1)
+    text = pattern.sub(lambda _m: f"{START}\n{block}\n{END}", text, count=1)
     readme_path.write_text(text, encoding="utf-8")
     print(f"README updated with {len(articles)} note articles")
     return 0
