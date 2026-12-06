@@ -10,18 +10,6 @@
   🔗 リンク集: <a href="https://dostaiyaki.github.io/linklist/">Taiyakidos Linklist</a>
 </p>
 
-## 📮 最新の投稿
-
-### 📝 note
-<!-- NOTE:START -->
-- [インターネットコミュニティにおける世代別特徴](https://note.com/taiyakidos/n/nc5561248d8f6)（2026年11月15日）
-<!-- NOTE:END -->
-
-### 🎬 YouTube
-<!-- YOUTUBE:START -->
-- [体調不良時にTRAIN CREWをするとどうなるのか！？](https://www.youtube.com/watch?v=aXuHe73O2uE)（2024年6月18日）
-<!-- YOUTUBE:END -->
-
 ## 🔗 SNSリンク
 <!-- LINKS:START -->
 [![X (main)](https://img.shields.io/badge/X_(main)-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Taiyakidos)
@@ -34,6 +22,18 @@
 [![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/813386818644213761)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:taiyaki_dos@yahoo.co.jp)
 <!-- LINKS:END -->
+
+## 📮 最新の投稿
+
+### 📝 note
+<!-- NOTE:START -->
+- [インターネットコミュニティにおける世代別特徴](https://note.com/taiyakidos/n/nc5561248d8f6)（2026年11月15日）
+<!-- NOTE:END -->
+
+### 🎬 YouTube
+<!-- YOUTUBE:START -->
+- [体調不良時にTRAIN CREWをするとどうなるのか！？](https://www.youtube.com/watch?v=aXuHe73O2uE)（2024年6月18日）
+<!-- YOUTUBE:END -->
 
 ## 📊 GitHub統計・グラフ
 <p align="center">
