@@ -35,11 +35,6 @@
 - [体調不良時にTRAIN CREWをするとどうなるのか！？](https://www.youtube.com/watch?v=aXuHe73O2uE)（2024年6月18日）
 <!-- YOUTUBE:END -->
 
-### 💬 Misskey
-<!-- MISSKEY:START -->
-- [誰もいないね](https://misskey.io/notes/acoo6pdufbqg029m)（2025年9月15日）
-<!-- MISSKEY:END -->
-
 ## 📊 GitHub統計・グラフ
 <p align="center">
   <img height="170" src="https://github-readme-stats-plus.vercel.app/api?username=dosTaiyaki&show_icons=true&locale=ja&bg_color=0c2b44&title_color=f4f8fb&icon_color=b23134&text_color=b9cbdc&border_color=1d5a86" alt="GitHubの統計" />
