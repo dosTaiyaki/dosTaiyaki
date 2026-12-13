@@ -43,7 +43,7 @@
 
 ### 📝 note
 <!-- NOTE:START -->
-- [インターネットコミュニティにおける世代別特徴](https://note.com/taiyakidos/n/nc5561248d8f6)（2026年11月15日）
+- [僕のSNS人生 ― Taiyakidosのネット活動を全部振り返る](https://note.com/taiyakidos/n/n587807a25170)（2026年12月12日）
 <!-- NOTE:END -->
 
 ### 🎬 YouTube
